@@ -17,9 +17,15 @@ export function Opening() {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReduced) {
+    const dismiss = () => {
+      window.sessionStorage.setItem('rs_opening_seen', '1');
+      window.dispatchEvent(new Event('rs-opening-done'));
       setIsActive(false);
-      return;
+    };
+
+    if (prefersReduced) {
+      const id = window.requestAnimationFrame(dismiss);
+      return () => window.cancelAnimationFrame(id);
     }
 
     const firstMount = isFirstMount.current;
@@ -30,13 +36,7 @@ export function Opening() {
     const wordmark = wordmarkRef.current;
     if (!root || !bar || !wordmark) return;
 
-    setIsActive(true);
-
-    const dismiss = () => {
-      window.sessionStorage.setItem('rs_opening_seen', '1');
-      window.dispatchEvent(new Event('rs-opening-done'));
-      setIsActive(false);
-    };
+    const showId = window.requestAnimationFrame(() => setIsActive(true));
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -118,6 +118,7 @@ export function Opening() {
     }, rootRef);
 
     return () => {
+      window.cancelAnimationFrame(showId);
       window.removeEventListener('keydown', handleKeyDown);
       window.clearTimeout(watchdog);
       ctx.revert();
