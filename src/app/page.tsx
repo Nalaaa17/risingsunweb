@@ -16,7 +16,7 @@ export default function HomePage() {
       {/* Warm Ambient Canvas Accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[620px] bg-[radial-gradient(ellipse_60%_50%_at_78%_28%,rgba(253,238,232,0.85),transparent_70%),radial-gradient(ellipse_45%_40%_at_15%_18%,rgba(244,237,226,0.7),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[620px] bg-[radial-gradient(ellipse_60%_50%_at_78%_28%,rgba(255,187,145,0.45),transparent_70%),radial-gradient(ellipse_45%_40%_at_15%_18%,rgba(255,242,226,0.9),transparent_70%)]"
       />
 
       <div className="relative z-10">
@@ -34,9 +34,9 @@ export default function HomePage() {
                 id="selected-work-heading"
                 className="text-[30px] font-extrabold tracking-tight text-espresso sm:text-[38px]"
               >
-                Karya per{' '}
+                Hasil{' '}
                 <span className="font-serif font-normal italic text-coral">
-                  Kategori
+                  Kami
                 </span>
               </h2>
               <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-warmGray sm:text-base">

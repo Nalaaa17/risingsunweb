@@ -105,9 +105,9 @@ export function HeroSection() {
       {/* Top-Left Logo Aligned With Left Text Margin */}
       <div className="hero-drop relative z-30 px-6 pt-6 lg:absolute lg:left-[5vw] lg:top-[5vh] lg:px-0 lg:pt-0">
         <img
-          src="/images/logo-risingsun.png"
+          src="/images/logo-risingsun-white.png"
           alt="Rising Sun Convect"
-          className="h-9 w-auto object-contain brightness-0 invert sm:h-10 lg:h-12"
+          className="h-9 w-auto object-contain sm:h-10 lg:h-12"
         />
       </div>
 

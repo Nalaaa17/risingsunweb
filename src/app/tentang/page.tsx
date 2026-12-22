@@ -12,7 +12,7 @@ export default function TentangPage() {
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
       <Breadcrumbs
-        items={[{ label: 'Beranda', href: '/' }, { label: 'Tentang' }]}
+        items={[{ label: 'Home', href: '/' }, { label: 'Tentang Kami' }]}
       />
       <main id="main-content" tabIndex={-1}>
         <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-6">

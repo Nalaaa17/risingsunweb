@@ -30,7 +30,10 @@ export default function KaryaDetailPage() {
     notFound();
   }
 
-  const items = PRODUCTS.filter((p) => p.cat === study.slug);
+  const items = PRODUCTS.filter(
+    (p) =>
+      p.cat === study.slug || (study.slug === 'workshirt' && p.cat === 'pdl'),
+  );
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [selectedSize, setSelectedSize] = useState<SizeCode>('L');
   const [kaosFit, setKaosFit] = useState<'kaos' | 'kaos-oversized'>('kaos');
@@ -41,9 +44,9 @@ export default function KaryaDetailPage() {
   const sizeChart = SIZE_CHARTS[activeChartKey];
 
   const guideKey =
-    study.slug === 'pdh' || study.slug === 'pdl'
+    study.slug === 'pdh' || study.slug === 'workshirt' || study.slug === 'jas-lab'
       ? 'pdh'
-      : study.slug === 'kaos'
+      : study.slug === 'kaos' || study.slug === 'polo'
         ? 'kaos'
         : study.slug === 'lanyard'
           ? 'lanyard'
@@ -55,8 +58,9 @@ export default function KaryaDetailPage() {
       <Navbar />
       <Breadcrumbs
         items={[
-          { label: 'Beranda', href: '/' },
-          { label: 'Karya', href: '/karya' },
+          { label: 'Home', href: '/' },
+          { label: 'Tentang Kami', href: '/tentang' },
+          { label: 'Hasil Kami', href: '/karya' },
           { label: study.title },
         ]}
       />

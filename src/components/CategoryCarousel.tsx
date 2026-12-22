@@ -244,12 +244,26 @@ export function CategoryCarousel({ studies }: CategoryCarouselProps) {
                   : 'z-10 scale-[0.86] opacity-55 blur-[2.5px] shadow-[0_10px_24px_-12px_rgba(30,27,24,0.1)] hover:opacity-80'
               }`}
             >
-              <ProductPhoto
-                src={study.coverImg}
-                alt={study.title}
-                categoryLabel={study.editorialTag}
-                aspectClass="aspect-[4/3]"
-              />
+              {study.coverImg ? (
+                <ProductPhoto
+                  src={study.coverImg}
+                  alt={study.title}
+                  categoryLabel={study.editorialTag}
+                  aspectClass="aspect-[4/3]"
+                />
+              ) : (
+                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-warmSand via-linen to-softOat p-6 text-center">
+                  <span className="text-xs font-bold uppercase tracking-wider text-coral">
+                    {study.editorialTag}
+                  </span>
+                  <p className="mt-2 text-2xl font-extrabold text-espresso">
+                    {study.title}
+                  </p>
+                  <span className="mt-2 text-xs font-medium text-warmGray">
+                    Foto produk segera menyusul
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-4 p-6 sm:p-7">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-warmGray">

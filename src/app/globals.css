@@ -2,23 +2,26 @@
 
 @theme {
   /* Neutral Base */
-  --color-linen: #FBF9F6;
+  --color-linen: #FFFBF6;
   --color-espresso: #1E1B18;
   --color-warmGray: #635C54;
   --color-white: #FFFFFF;
 
-  /* Brand Accents */
-  --color-coral: #E85D3F;
-  --color-coralDark: #D1482A;
+  /* Brand Accents (Rising Sun Palette: #EA2661, #EE8137, #FFBB91, #FFF2E2) */
+  --color-coral: #EA2661;
+  --color-coralDark: #C81B50;
+  --color-brandOrange: #EE8137;
+  --color-apricot: #FFBB91;
+  --color-cream: #FFF2E2;
   --color-emeraldDeep: #1B4D3E;
   --color-sage: #2D6A4F;
 
-  /* Soft Clay Surfaces (Earth-Pastel) */
-  --color-softPeach: #FDEEE8;
+  /* Soft Clay Surfaces */
+  --color-softPeach: #FFE6EE;
   --color-sageMist: #E8F3EC;
   --color-sageBg: #E6F2EC;
-  --color-warmSand: #F4EDE2;
-  --color-softOat: #EFEAE1;
+  --color-warmSand: #FFF2E2;
+  --color-softOat: #FFE4CC;
 
   /* Typography */
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
@@ -26,18 +29,20 @@
 }
 
 :root {
-  --bg-linen: #FBF9F6;
+  --bg-linen: #FFFBF6;
   --text-espresso: #1E1B18;
   --text-warm-gray: #635C54;
-  --accent-coral: #E85D3F;
-  --accent-coral-dark: #D1482A;
+  --accent-coral: #EA2661;
+  --accent-coral-dark: #C81B50;
+  --accent-orange: #EE8137;
+  --accent-apricot: #FFBB91;
   --accent-emerald-deep: #1B4D3E;
   --accent-sage: #2D6A4F;
-  --surface-soft-peach: #FDEEE8;
+  --surface-soft-peach: #FFE6EE;
   --surface-sage-mist: #E8F3EC;
   --surface-sage-bg: #E6F2EC;
-  --surface-warm-sand: #F4EDE2;
-  --surface-soft-oat: #EFEAE1;
+  --surface-warm-sand: #FFF2E2;
+  --surface-soft-oat: #FFE4CC;
 }
 
 html {
@@ -55,7 +60,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(232, 93, 63, 0.16);
+  background-color: rgba(234, 38, 97, 0.16);
   color: #1E1B18;
 }
 
@@ -68,13 +73,13 @@ h1, h2, h3 {
    ========================================================================== */
 
 .clay-btn-coral {
-  background: linear-gradient(180deg, #EE6B4E 0%, #E85D3F 55%, #D1482A 100%);
+  background: linear-gradient(180deg, #FF5588 0%, #EA2661 55%, #C81B50 100%);
   color: #FFFFFF;
   border-radius: 9999px;
   box-shadow:
-    0 12px 24px -8px rgba(232, 93, 63, 0.45),
+    0 12px 24px -8px rgba(234, 38, 97, 0.42),
     inset 0 2px 4px rgba(255, 255, 255, 0.36),
-    inset 0 -3px 6px rgba(154, 43, 20, 0.28);
+    inset 0 -3px 6px rgba(145, 12, 52, 0.28);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 180ms ease;
@@ -83,16 +88,16 @@ h1, h2, h3 {
 .clay-btn-coral:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 16px 28px -8px rgba(232, 93, 63, 0.52),
+    0 16px 28px -8px rgba(234, 38, 97, 0.5),
     inset 0 2px 5px rgba(255, 255, 255, 0.42),
-    inset 0 -3px 6px rgba(154, 43, 20, 0.3);
+    inset 0 -3px 6px rgba(145, 12, 52, 0.3);
 }
 
 .clay-btn-coral:active {
   transform: translateY(1px) scale(0.98);
   box-shadow:
-    0 6px 14px -6px rgba(232, 93, 63, 0.4),
-    inset 0 2px 4px rgba(154, 43, 20, 0.28),
+    0 6px 14px -6px rgba(234, 38, 97, 0.38),
+    inset 0 2px 4px rgba(145, 12, 52, 0.28),
     inset 0 -1px 2px rgba(255, 255, 255, 0.22);
 }
 
@@ -125,25 +130,25 @@ h1, h2, h3 {
 }
 
 .clay-btn-sand {
-  background: linear-gradient(180deg, #F8F3EC 0%, #F4EDE2 60%, #EAE1D3 100%);
+  background: linear-gradient(180deg, #FFF7ED 0%, #FFF2E2 60%, #FFE4C7 100%);
   color: #1E1B18;
   border-radius: 9999px;
   box-shadow:
-    0 10px 20px -10px rgba(30, 27, 24, 0.14),
+    0 10px 20px -10px rgba(238, 129, 55, 0.16),
     inset 0 2px 3px rgba(255, 255, 255, 0.85),
-    inset 0 -2px 4px rgba(30, 27, 24, 0.06);
+    inset 0 -2px 4px rgba(238, 129, 55, 0.08);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
     background 180ms ease;
 }
 
 .clay-btn-sand:hover {
-  background: linear-gradient(180deg, #F5EFE6 0%, #EFEAE1 60%, #E5DDD0 100%);
+  background: linear-gradient(180deg, #FFF2E2 0%, #FFE8CE 60%, #FFD8B0 100%);
   transform: translateY(-2px);
   box-shadow:
-    0 14px 24px -10px rgba(30, 27, 24, 0.18),
+    0 14px 24px -10px rgba(238, 129, 55, 0.22),
     inset 0 2px 4px rgba(255, 255, 255, 0.9),
-    inset 0 -2px 5px rgba(30, 27, 24, 0.08);
+    inset 0 -2px 5px rgba(238, 129, 55, 0.1);
 }
 
 .clay-btn-sand:active {
@@ -168,12 +173,12 @@ h1, h2, h3 {
 }
 
 .clay-stage-3d {
-  background: linear-gradient(145deg, #F8F3EC 0%, #EFE6D8 100%);
+  background: linear-gradient(145deg, #FFF7ED 0%, #FFE8CE 100%);
   box-shadow:
-    0 28px 56px -18px rgba(30, 27, 24, 0.2),
-    0 10px 22px -10px rgba(232, 93, 63, 0.12),
+    0 28px 56px -18px rgba(30, 27, 24, 0.18),
+    0 10px 22px -10px rgba(234, 38, 97, 0.14),
     inset 0 3px 6px rgba(255, 255, 255, 0.92),
-    inset 0 -6px 14px rgba(154, 132, 108, 0.22);
+    inset 0 -6px 14px rgba(238, 129, 55, 0.18);
 }
 
 .clay-badge {
@@ -185,20 +190,20 @@ h1, h2, h3 {
 }
 
 .clay-pill-idle {
-  background-color: #F4EDE2;
+  background-color: #FFF2E2;
   color: #1E1B18;
   border-radius: 9999px;
   box-shadow:
-    0 6px 14px -8px rgba(30, 27, 24, 0.12),
-    inset 0 2px 3px rgba(255, 255, 255, 0.82),
-    inset 0 -2px 4px rgba(30, 27, 24, 0.05);
+    0 6px 14px -8px rgba(238, 129, 55, 0.14),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(238, 129, 55, 0.06);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 180ms ease,
     box-shadow 180ms ease;
 }
 
 .clay-pill-idle:hover {
-  background-color: #EFEAE1;
+  background-color: #FFE4CC;
   transform: translateY(-1px);
 }
 
@@ -207,13 +212,13 @@ h1, h2, h3 {
 }
 
 .clay-pill-active {
-  background: linear-gradient(180deg, #EE6B4E 0%, #E85D3F 60%, #D1482A 100%);
+  background: linear-gradient(180deg, #FF5588 0%, #EA2661 60%, #C81B50 100%);
   color: #FFFFFF;
   border-radius: 9999px;
   box-shadow:
-    0 10px 20px -8px rgba(232, 93, 63, 0.45),
+    0 10px 20px -8px rgba(234, 38, 97, 0.42),
     inset 0 2px 3px rgba(255, 255, 255, 0.35),
-    inset 0 -2px 5px rgba(154, 43, 20, 0.25);
+    inset 0 -2px 5px rgba(145, 12, 52, 0.25);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease;
 }

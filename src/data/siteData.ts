@@ -14,7 +14,18 @@ export {
   type SizeCode,
 };
 
-export type ProductCategory = 'pdh' | 'pdl' | 'kaos' | 'jaket' | 'vest' | 'jersey' | 'lanyard';
+export type ProductCategory =
+  | 'pdh'
+  | 'pdl'
+  | 'workshirt'
+  | 'kaos'
+  | 'polo'
+  | 'jaket'
+  | 'vest'
+  | 'jersey'
+  | 'jas-lab'
+  | 'totebag'
+  | 'lanyard';
 export type FilterCategory = 'all' | 'pdh' | 'pdl' | 'kaos' | 'jaket-vest' | 'jersey' | 'lanyard';
 
 export interface Product {
@@ -65,7 +76,7 @@ export interface FaqItem {
 }
 
 export interface CategoryCaseStudy {
-  slug: Exclude<ProductCategory, 'jaket'>;
+  slug: Exclude<ProductCategory, 'pdl' | 'vest'>;
   title: string;
   editorialTag: string;
   headline: string;
@@ -73,16 +84,16 @@ export interface CategoryCaseStudy {
   priceStart: string;
   leadTime: string;
   minOrder: string;
-  coverImg: string;
+  coverImg?: string;
   sizeType: SizeChartType;
-  nextSlug: Exclude<ProductCategory, 'jaket'>;
+  nextSlug: Exclude<ProductCategory, 'pdl' | 'vest'>;
   nextTitle: string;
 }
 
 export const CATEGORY_CASE_STUDIES: CategoryCaseStudy[] = [
   {
     slug: 'pdh',
-    title: 'PDH Organisasi',
+    title: 'PDH',
     editorialTag: 'Pakaian Dinas Harian',
     headline: 'Seragam Harian Rapi untuk Pengurus & Instansi.',
     summary:
@@ -92,27 +103,27 @@ export const CATEGORY_CASE_STUDIES: CategoryCaseStudy[] = [
     minOrder: 'Min. 12 Pcs',
     coverImg: '/images/pdh/pdh-putih-himahi.webp',
     sizeType: 'pdh',
-    nextSlug: 'pdl',
-    nextTitle: 'PDL Lapangan',
+    nextSlug: 'workshirt',
+    nextTitle: 'WorkShirt',
   },
   {
-    slug: 'pdl',
-    title: 'PDL Lapangan',
-    editorialTag: 'Pakaian Dinas Lapangan',
+    slug: 'workshirt',
+    title: 'WorkShirt',
+    editorialTag: 'Overshirt & Lapangan',
     headline: 'Tangguh di Lapangan, Tetap Kompak di Kamera.',
     summary:
-      'Potongan overshirt fungsional yang nyaman dipakai terbuka maupun terkancing, lengkap dengan saku kargo dan emblem bordir di lengan atau punggung.',
+      'Potongan workshirt fungsional yang nyaman dipakai terbuka maupun terkancing, lengkap dengan saku utilitas dan emblem bordir di lengan atau dada.',
     priceStart: 'Mulai Rp 145.000',
     leadTime: '2 hingga 3 Minggu',
     minOrder: 'Min. 12 Pcs',
     coverImg: '/images/pdl/pdl-biru-putih.webp',
     sizeType: 'pdh',
     nextSlug: 'kaos',
-    nextTitle: 'Kaos Custom & Event',
+    nextTitle: 'Kaos',
   },
   {
     slug: 'kaos',
-    title: 'Kaos Custom & Event',
+    title: 'Kaos',
     editorialTag: 'Cotton Combed 24s / 30s',
     headline: 'Adem Dipakai Seharian, Sablon Tajam Anti-Retak.',
     summary:
@@ -122,27 +133,41 @@ export const CATEGORY_CASE_STUDIES: CategoryCaseStudy[] = [
     minOrder: 'Min. 12 Pcs',
     coverImg: '/images/kaos/kaos-putih-model.webp',
     sizeType: 'kaos',
-    nextSlug: 'vest',
-    nextTitle: 'Vest Lapangan',
+    nextSlug: 'polo',
+    nextTitle: 'Polo',
   },
   {
-    slug: 'vest',
-    title: 'Vest Lapangan',
-    editorialTag: 'Multi-Pocket Utility',
-    headline: 'Rompi KKN & Ekspedisi dengan Saku Fungsional.',
+    slug: 'polo',
+    title: 'Polo',
+    editorialTag: 'Lacoste CVC / Cotton',
+    headline: 'Tampilan Semi-Formal Nyaman untuk Tim & Event.',
     summary:
-      'Dirancang untuk mobilitas tinggi tim KKN, pengabdian masyarakat, dan panitia outdoor dengan saku kargo rapi dan bordir logo organisasi.',
-    priceStart: 'Mulai Rp 125.000',
+      'Kaos polo berkerah dengan bahan Lacoste CVC / Cotton Pique yang adem, rapi, dan cocok untuk seragam panitia, staf acara, maupun komunitas.',
+    priceStart: 'Mulai Rp 85.000',
     leadTime: '2 hingga 3 Minggu',
     minOrder: 'Min. 12 Pcs',
-    coverImg: '/images/vest/vest-cream-mun.webp',
+    sizeType: 'kaos',
+    nextSlug: 'jaket',
+    nextTitle: 'Jaket',
+  },
+  {
+    slug: 'jaket',
+    title: 'Jaket',
+    editorialTag: 'Taslan / Fleece / Coach',
+    headline: 'Jaket Tim & Komunitas dengan Detail Presisi.',
+    summary:
+      'Mulai dari jaket komunitas, varsity, hingga outerwear lapangan berbahan taslan atau fleece tebal dengan bordir dan sablon tahan lama.',
+    priceStart: 'Mulai Rp 165.000',
+    leadTime: '2 hingga 3 Minggu',
+    minOrder: 'Min. 12 Pcs',
+    coverImg: '/images/jaket/jaket-olive-kombinasi.webp',
     sizeType: 'jaket',
     nextSlug: 'jersey',
-    nextTitle: 'Jersey Full Print',
+    nextTitle: 'Jersey',
   },
   {
     slug: 'jersey',
-    title: 'Jersey Full Print',
+    title: 'Jersey',
     editorialTag: 'Dryfit Sublimasi',
     headline: 'Warna Pekat, Ringan, dan Bebas Custom Nomor.',
     summary:
@@ -152,12 +177,40 @@ export const CATEGORY_CASE_STUDIES: CategoryCaseStudy[] = [
     minOrder: 'Min. 12 Pcs',
     coverImg: '/images/jersey/jersey-lmn-cgtk.webp',
     sizeType: 'kaos',
+    nextSlug: 'jas-lab',
+    nextTitle: 'Jas Lab',
+  },
+  {
+    slug: 'jas-lab',
+    title: 'Jas Lab',
+    editorialTag: 'Laboratorium & Praktikum',
+    headline: 'Jas Lab Rapi, Nyaman, dan Siap Bordir Nama.',
+    summary:
+      'Jas laboratorium berbahan drill/katun pilihan yang nyaman dipakai selama praktikum maupun kegiatan akademik dengan bordir logo fakultas dan nama.',
+    priceStart: 'Mulai Rp 130.000',
+    leadTime: '2 hingga 3 Minggu',
+    minOrder: 'Min. 12 Pcs',
+    sizeType: 'pdh',
+    nextSlug: 'totebag',
+    nextTitle: 'Totebag / Tas Serut',
+  },
+  {
+    slug: 'totebag',
+    title: 'Totebag / Tas Serut',
+    editorialTag: 'Merchandise & Seminar Kit',
+    headline: 'Tas Custom Fungsional untuk Event & Komunitas.',
+    summary:
+      'Tersedia bahan kanvas, blacu, maupun spunbond/taslan untuk kebutuhan seminar kit, goodie bag acara kampus, dan merchandise komunitas.',
+    priceStart: 'Mulai Rp 25.000',
+    leadTime: '1 hingga 2 Minggu',
+    minOrder: 'Min. 24 Pcs',
+    sizeType: 'lanyard',
     nextSlug: 'lanyard',
-    nextTitle: 'Lanyard & ID Card',
+    nextTitle: 'Lanyard',
   },
   {
     slug: 'lanyard',
-    title: 'Lanyard & ID Card',
+    title: 'Lanyard',
     editorialTag: 'Kain Tisu & PVC Tebal',
     headline: 'Identitas Panitia Cepat Jadi untuk Skala Event.',
     summary:
@@ -168,7 +221,7 @@ export const CATEGORY_CASE_STUDIES: CategoryCaseStudy[] = [
     coverImg: '/images/lanyard/lanyard-ungu-pkkmb.webp',
     sizeType: 'lanyard',
     nextSlug: 'pdh',
-    nextTitle: 'PDH Organisasi',
+    nextTitle: 'PDH',
   },
 ];
 
@@ -177,6 +230,8 @@ export const BRAND_INFO = {
   shortName: 'Rising Sun',
   instagramHandle: '@risingsun.convect',
   instagramUrl: 'https://instagram.com/risingsun.convect',
+  tiktokHandle: '@risingsun_jember',
+  tiktokUrl: 'https://www.tiktok.com/@risingsun_jember',
   whatsappDisplay: '0852-3155-6501',
   address: 'Jl. Jawa 2B No. 5, Sumbersari, Jember',
   location: 'Sumbersari, Jember, Jawa Timur',

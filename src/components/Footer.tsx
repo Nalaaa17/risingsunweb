@@ -4,11 +4,14 @@ import { BRAND_INFO } from '@/data/siteData';
 import { getGeneralConsultWaUrl, getWhatsAppNumber } from '@/lib/whatsapp';
 
 const FOOTER_LINKS = [
-  { label: 'Beranda', href: '/' },
-  { label: 'Katalog Karya', href: '/karya' },
+  { label: 'Home', href: '/' },
+  { label: 'Produk & Bahan', href: '/produk-dan-bahan' },
   { label: 'Layanan & Alur Order', href: '/layanan' },
-  { label: 'Tentang & FAQ', href: '/tentang' },
-  { label: 'Kontak & Brief', href: '/kontak' },
+  { label: 'Customer', href: '/client/customer' },
+  { label: 'Partnership', href: '/client/partnership' },
+  { label: 'Article', href: '/article' },
+  { label: 'Company Profile', href: '/tentang' },
+  { label: 'Hasil Kami', href: '/karya' },
 ];
 
 export function Footer() {
@@ -30,7 +33,7 @@ export function Footer() {
     },
     openingHours: 'Mo-Sa 09:00-17:00',
     telephone: `+${waNumber}`,
-    sameAs: [BRAND_INFO.instagramUrl],
+    sameAs: [BRAND_INFO.instagramUrl, BRAND_INFO.tiktokUrl],
   };
 
   return (
@@ -77,6 +80,22 @@ export function Footer() {
               >
                 <Instagram className="h-4 w-4 text-coral" strokeWidth={2.2} />
                 <span>{BRAND_INFO.instagramHandle}</span>
+              </a>
+
+              <a
+                href={BRAND_INFO.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="clay-btn-sand inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-4 w-4 fill-coral"
+                >
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06Z" />
+                </svg>
+                <span>{BRAND_INFO.tiktokHandle}</span>
               </a>
             </div>
           </div>

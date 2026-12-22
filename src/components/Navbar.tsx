@@ -1,26 +1,65 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { ChevronDown, Menu, MessageCircle, X } from 'lucide-react';
 import { BRAND_INFO } from '@/data/siteData';
 import { getGeneralConsultWaUrl } from '@/lib/whatsapp';
 
-const NAV_LINKS = [
-  { label: 'Karya', href: '/karya' },
+interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: NavSubItem[];
+}
+
+const NAV_LINKS: NavItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Produk & Bahan', href: '/produk-dan-bahan' },
   { label: 'Layanan', href: '/layanan' },
-  { label: 'Tentang', href: '/tentang' },
-  { label: 'Kontak', href: '/kontak' },
+  {
+    label: 'Client',
+    href: '/client',
+    children: [
+      { label: 'Customer', href: '/client/customer' },
+      { label: 'Partnership', href: '/client/partnership' },
+    ],
+  },
+  { label: 'Article', href: '/article' },
+  {
+    label: 'Tentang Kami',
+    href: '/tentang',
+    children: [
+      { label: 'Company Profile', href: '/tentang' },
+      { label: 'Hasil Kami', href: '/karya' },
+    ],
+  },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const isHome = pathname === '/';
   const waUrl = getGeneralConsultWaUrl();
+
+  const isPathActive = (href: string) =>
+    href === '/'
+      ? pathname === '/'
+      : pathname === href || pathname.startsWith(`${href}/`);
+
+  const isItemActive = (item: NavItem) =>
+    isPathActive(item.href) ||
+    Boolean(item.children?.some((child) => isPathActive(child.href)));
 
   useEffect(() => {
     const onScroll = () => {
@@ -79,16 +118,26 @@ export function Navbar() {
   }, [isHome, mobileOpen]);
 
   useEffect(() => {
-    if (!mobileOpen && !manualOpen) return;
+    if (!mobileOpen && !manualOpen && !openDropdown) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileOpen(false);
         setManualOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen, manualOpen]);
+    window.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onClickOutside);
+    };
+  }, [mobileOpen, manualOpen, openDropdown]);
 
   const showFullNavbar = !isHome || isScrolled || manualOpen;
 
@@ -117,20 +166,89 @@ export function Navbar() {
 
           {/* Quiet Pill Desktop Navigation */}
           <nav
+            ref={navRef}
             aria-label="Navigasi utama"
-            className="hidden items-center gap-1.5 rounded-full bg-warmSand/75 p-1.5 md:flex"
+            className="hidden items-center gap-1 rounded-full bg-warmSand/75 p-1.5 lg:flex"
           >
             {NAV_LINKS.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== '/' && pathname.startsWith(`${item.href}/`));
+              const active = isItemActive(item);
+              if (item.children) {
+                const isOpen = openDropdown === item.label;
+                return (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => setOpenDropdown(item.label)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                      onClick={() =>
+                        setOpenDropdown((prev) =>
+                          prev === item.label ? null : item.label,
+                        )
+                      }
+                      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-coral xl:px-3.5 xl:text-sm ${
+                        active
+                          ? 'bg-espresso text-linen'
+                          : 'text-warmGray hover:bg-white/70 hover:text-espresso'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        strokeWidth={2.2}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div
+                        role="menu"
+                        className="absolute left-0 top-full z-50 pt-2"
+                      >
+                        <div className="clay-card min-w-[190px] rounded-2xl bg-white p-1.5 shadow-lg">
+                          {item.children.map((sub) => {
+                            const subActive = isPathActive(sub.href);
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                role="menuitem"
+                                onClick={() => {
+                                  setOpenDropdown(null);
+                                  setManualOpen(false);
+                                }}
+                                className={`block rounded-xl px-3.5 py-2 text-xs font-bold transition-colors xl:text-sm ${
+                                  subActive
+                                    ? 'bg-softPeach text-coral'
+                                    : 'text-espresso hover:bg-warmSand'
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setManualOpen(false)}
-                  className={`rounded-full px-4 py-1.5 text-sm font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-coral ${
-                    isActive
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    setManualOpen(false);
+                  }}
+                  className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-coral xl:px-3.5 xl:text-sm ${
+                    active
                       ? 'bg-espresso text-linen'
                       : 'text-warmGray hover:bg-white/70 hover:text-espresso'
                   }`}
@@ -147,7 +265,7 @@ export function Navbar() {
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="clay-btn-coral hidden items-center gap-2 px-5 py-2.5 text-sm font-bold md:inline-flex"
+              className="clay-btn-coral hidden items-center gap-2 whitespace-nowrap px-4 py-2.5 text-xs font-bold lg:inline-flex xl:px-5 xl:text-sm"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
               <span>Konsultasi WA</span>
@@ -158,7 +276,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-              className="clay-badge flex h-10 w-10 items-center justify-center bg-warmSand text-espresso md:hidden"
+              className="clay-badge flex h-10 w-10 items-center justify-center bg-warmSand text-espresso lg:hidden"
             >
               {mobileOpen ? (
                 <X className="h-5 w-5" strokeWidth={2} />
@@ -171,14 +289,68 @@ export function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileOpen && (
-          <div className="border-t border-espresso/5 bg-linen px-4 pb-5 pt-3 md:hidden">
+          <div className="border-t border-espresso/5 bg-linen px-4 pb-5 pt-3 lg:hidden">
             <nav
               aria-label="Navigasi mobile"
               className="clay-card flex flex-col gap-1 rounded-[24px] bg-white p-3"
             >
               {NAV_LINKS.map((item) => {
-                const isActive =
-                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const active = isItemActive(item);
+                if (item.children) {
+                  const isExpanded = openMobileGroup === item.label;
+                  return (
+                    <div key={item.label} className="flex flex-col">
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() =>
+                          setOpenMobileGroup((prev) =>
+                            prev === item.label ? null : item.label,
+                          )
+                        }
+                        className={`flex items-center justify-between rounded-2xl px-4 py-3 text-left text-sm font-bold transition-colors ${
+                          active
+                            ? 'bg-softPeach text-coral'
+                            : 'text-espresso hover:bg-warmSand'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                          strokeWidth={2.2}
+                        />
+                      </button>
+                      {isExpanded && (
+                        <div className="mt-1 flex flex-col gap-1 pl-4">
+                          {item.children.map((sub) => {
+                            const subActive = isPathActive(sub.href);
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => {
+                                  setMobileOpen(false);
+                                  setOpenMobileGroup(null);
+                                  setManualOpen(false);
+                                }}
+                                className={`rounded-xl px-4 py-2.5 text-xs font-bold transition-colors ${
+                                  subActive
+                                    ? 'bg-softPeach/70 text-coral'
+                                    : 'text-warmGray hover:bg-warmSand hover:text-espresso'
+                                }`}
+                              >
+                                {sub.label}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.href}
@@ -188,7 +360,7 @@ export function Navbar() {
                       setManualOpen(false);
                     }}
                     className={`rounded-2xl px-4 py-3 text-sm font-bold transition-colors ${
-                      isActive
+                      active
                         ? 'bg-softPeach text-coral'
                         : 'text-espresso hover:bg-warmSand'
                     }`}

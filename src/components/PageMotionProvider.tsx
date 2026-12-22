@@ -14,6 +14,43 @@ export function PageMotionProvider({
 }) {
   const pathname = usePathname();
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const isFirstMount = useRef(true);
+
+  // Start top progress bar immediately when user clicks any internal navigation link
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReduced) return;
+
+    const handleLinkClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+      const anchor = (e.target as HTMLElement | null)?.closest('a');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href');
+      if (!href || !href.startsWith('/') || anchor.target === '_blank') return;
+
+      const targetPath = href.split('?')[0].split('#')[0];
+      if (targetPath === pathname) return;
+
+      const bar = progressBarRef.current;
+      if (!bar) return;
+
+      gsap.killTweensOf(bar);
+      gsap.set(bar, { scaleX: 0, opacity: 1 });
+      gsap.to(bar, {
+        scaleX: 0.72,
+        duration: 0.55,
+        ease: 'power2.out',
+      });
+    };
+
+    document.addEventListener('click', handleLinkClick, true);
+    return () => document.removeEventListener('click', handleLinkClick, true);
+  }, [pathname]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -25,6 +62,28 @@ export function PageMotionProvider({
     if (!root) return;
 
     const ctx = gsap.context(() => {
+      // 0. Complete top progress bar on route navigation (skip initial mount handled by Opening)
+      const bar = progressBarRef.current;
+      if (isFirstMount.current) {
+        isFirstMount.current = false;
+      } else if (bar) {
+        gsap.killTweensOf(bar);
+        gsap.timeline()
+          .to(bar, {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.35,
+            ease: 'power2.inOut',
+          })
+          .to(bar, {
+            opacity: 0,
+            duration: 0.25,
+            ease: 'power1.out',
+            delay: 0.08,
+          })
+          .set(bar, { scaleX: 0 });
+      }
+
       // 1. Page transition entrance on every route navigation
       gsap.fromTo(
         root,
@@ -126,8 +185,20 @@ export function PageMotionProvider({
   }, [pathname]);
 
   return (
-    <div ref={wrapperRef} className="min-h-screen">
-      {children}
-    </div>
+    <>
+      {/* Top Route Transition Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[3px] overflow-hidden"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#EE8137] via-coral to-[#FF5588] opacity-0 shadow-[0_0_10px_rgba(234,38,97,0.6)]"
+        />
+      </div>
+      <div ref={wrapperRef} className="min-h-screen">
+        {children}
+      </div>
+    </>
   );
 }

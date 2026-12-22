@@ -1,32 +1,41 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 
 export function Opening() {
-  const [visible, setVisible] = useState(true);
+  const pathname = usePathname();
+  const [isActive, setIsActive] = useState(true);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const wordmarkRef = useRef<HTMLDivElement | null>(null);
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const alreadyShown =
-      typeof window !== 'undefined' &&
-      window.sessionStorage.getItem('rs_opening_seen') === '1';
-
-    if (prefersReduced || alreadyShown) {
-      const id = window.requestAnimationFrame(() => setVisible(false));
-      return () => window.cancelAnimationFrame(id);
+    if (prefersReduced) {
+      setIsActive(false);
+      return;
     }
+
+    const firstMount = isFirstMount.current;
+    isFirstMount.current = false;
+
+    const root = rootRef.current;
+    const bar = barRef.current;
+    const wordmark = wordmarkRef.current;
+    if (!root || !bar || !wordmark) return;
+
+    setIsActive(true);
 
     const dismiss = () => {
       window.sessionStorage.setItem('rs_opening_seen', '1');
       window.dispatchEvent(new Event('rs-opening-done'));
-      setVisible(false);
+      setIsActive(false);
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -36,31 +45,76 @@ export function Opening() {
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    // Watchdog cap at 4.2s
-    const watchdog = window.setTimeout(dismiss, 4200);
+    const watchdog = window.setTimeout(dismiss, firstMount ? 4200 : 2800);
 
     const ctx = gsap.context(() => {
+      gsap.killTweensOf([root, bar, wordmark]);
+
       const tl = gsap.timeline({
         onComplete: dismiss,
       });
 
-      tl.fromTo(
-        wordmarkRef.current,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out' }
-      )
-        .fromTo(
-          barRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.75, ease: 'power2.inOut' },
-          '-=0.25'
+      if (firstMount) {
+        gsap.set(root, { yPercent: 0, autoAlpha: 1 });
+        gsap.set(bar, { scaleX: 0 });
+
+        tl.fromTo(
+          wordmark,
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
         )
-        .to(rootRef.current, {
-          yPercent: -100,
-          duration: 0.65,
-          ease: 'power3.inOut',
-          delay: 0.15,
-        });
+          .fromTo(
+            bar,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.7, ease: 'power2.inOut' },
+            '-=0.2',
+          )
+          .to(root, {
+            yPercent: 100,
+            duration: 0.55,
+            ease: 'power3.inOut',
+            delay: 0.12,
+          });
+      } else {
+        gsap.set(root, { yPercent: -100, autoAlpha: 1 });
+        gsap.set(bar, { scaleX: 0 });
+        gsap.set(wordmark, { y: 16, opacity: 0 });
+
+        // 1. Turun dari atas menutupi layar
+        tl.to(root, {
+          yPercent: 0,
+          duration: 0.35,
+          ease: 'power3.out',
+        })
+          // 2. Wordmark masuk
+          .to(
+            wordmark,
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.25,
+              ease: 'power2.out',
+            },
+            '-=0.12',
+          )
+          // 3. Bar di tengah bergerak mengisi penuh
+          .to(
+            bar,
+            {
+              scaleX: 1,
+              duration: 0.55,
+              ease: 'power2.inOut',
+            },
+            '-=0.08',
+          )
+          // 4. Turun ke bawah membuka halaman baru
+          .to(root, {
+            yPercent: 100,
+            duration: 0.48,
+            ease: 'power3.inOut',
+            delay: 0.08,
+          });
+      }
     }, rootRef);
 
     return () => {
@@ -68,16 +122,17 @@ export function Opening() {
       window.clearTimeout(watchdog);
       ctx.revert();
     };
-  }, []);
-
-  if (!visible) return null;
+  }, [pathname]);
 
   return (
     <div
       ref={rootRef}
       role="status"
+      aria-hidden={!isActive}
       aria-label="Memuat Rising Sun Konveksi Jember"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-espresso px-6 py-8 text-linen"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-between bg-espresso px-6 py-8 text-linen ${
+        isActive ? 'pointer-events-auto visible' : 'pointer-events-none invisible'
+      }`}
     >
       <div className="flex w-full max-w-6xl items-center justify-between text-xs font-bold uppercase tracking-[0.2em] text-linen/60">
         <span>Jember, Jawa Timur</span>
@@ -86,7 +141,7 @@ export function Opening() {
           onClick={() => {
             window.sessionStorage.setItem('rs_opening_seen', '1');
             window.dispatchEvent(new Event('rs-opening-done'));
-            setVisible(false);
+            setIsActive(false);
           }}
           className="rounded-full border border-linen/20 px-4 py-1.5 text-[11px] font-bold text-linen transition-colors hover:bg-linen hover:text-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-coral"
         >

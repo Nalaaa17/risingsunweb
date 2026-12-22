@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <g fill="#E11D58">
+    <circle cx="60" cy="60" r="24" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(22.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(45 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(67.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(90 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(112.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(135 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(157.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(180 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(202.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(225 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(247.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(270 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(292.5 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(315 60 60)" />
+    <path d="M60 36 C56 26, 65 18, 60 7 C69 16, 64 26, 66 37 Z" transform="rotate(337.5 60 60)" />
+  </g>
+</svg>

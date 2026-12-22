@@ -467,7 +467,7 @@ export default function KontakPage() {
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
       <Breadcrumbs
-        items={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
+        items={[{ label: 'Home', href: '/' }, { label: 'Kontak' }]}
       />
       <main
         id="main-content"
