@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  /* Neutral Base */
+  --color-linen: #FBF9F6;
+  --color-espresso: #1E1B18;
+  --color-warmGray: #635C54;
+  --color-white: #FFFFFF;
+
+  /* Brand Accents */
+  --color-coral: #E85D3F;
+  --color-coralDark: #D1482A;
+  --color-emeraldDeep: #1B4D3E;
+  --color-sage: #2D6A4F;
+
+  /* Soft Clay Surfaces (Earth-Pastel) */
+  --color-softPeach: #FDEEE8;
+  --color-sageMist: #E8F3EC;
+  --color-sageBg: #E6F2EC;
+  --color-warmSand: #F4EDE2;
+  --color-softOat: #EFEAE1;
+
+  /* Typography */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+:root {
+  --bg-linen: #FBF9F6;
+  --text-espresso: #1E1B18;
+  --text-warm-gray: #635C54;
+  --accent-coral: #E85D3F;
+  --accent-coral-dark: #D1482A;
+  --accent-emerald-deep: #1B4D3E;
+  --accent-sage: #2D6A4F;
+  --surface-soft-peach: #FDEEE8;
+  --surface-sage-mist: #E8F3EC;
+  --surface-sage-bg: #E6F2EC;
+  --surface-warm-sand: #F4EDE2;
+  --surface-soft-oat: #EFEAE1;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-linen);
+  color: var(--text-espresso);
+}
+
+body {
+  background-color: var(--bg-linen);
+  color: var(--text-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(232, 93, 63, 0.16);
+  color: #1E1B18;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Light Claymorphism Utilities (Tactile 3D Accents — No Glassmorphism/Borders)
+   ========================================================================== */
+
+.clay-btn-coral {
+  background: linear-gradient(180deg, #EE6B4E 0%, #E85D3F 55%, #D1482A 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow:
+    0 12px 24px -8px rgba(232, 93, 63, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.36),
+    inset 0 -3px 6px rgba(154, 43, 20, 0.28);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease;
+}
+
+.clay-btn-coral:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 28px -8px rgba(232, 93, 63, 0.52),
+    inset 0 2px 5px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 6px rgba(154, 43, 20, 0.3);
+}
+
+.clay-btn-coral:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 6px 14px -6px rgba(232, 93, 63, 0.4),
+    inset 0 2px 4px rgba(154, 43, 20, 0.28),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.22);
+}
+
+.clay-btn-emerald {
+  background: linear-gradient(180deg, #24614F 0%, #1B4D3E 58%, #13392D 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow:
+    0 12px 24px -8px rgba(27, 77, 62, 0.42),
+    inset 0 2px 4px rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(10, 32, 25, 0.35);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-btn-emerald:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 28px -8px rgba(27, 77, 62, 0.5),
+    inset 0 2px 5px rgba(255, 255, 255, 0.34),
+    inset 0 -3px 6px rgba(10, 32, 25, 0.38);
+}
+
+.clay-btn-emerald:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow:
+    0 6px 14px -6px rgba(27, 77, 62, 0.38),
+    inset 0 2px 4px rgba(10, 32, 25, 0.32),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.18);
+}
+
+.clay-btn-sand {
+  background: linear-gradient(180deg, #F8F3EC 0%, #F4EDE2 60%, #EAE1D3 100%);
+  color: #1E1B18;
+  border-radius: 9999px;
+  box-shadow:
+    0 10px 20px -10px rgba(30, 27, 24, 0.14),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -2px 4px rgba(30, 27, 24, 0.06);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms ease;
+}
+
+.clay-btn-sand:hover {
+  background: linear-gradient(180deg, #F5EFE6 0%, #EFEAE1 60%, #E5DDD0 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 24px -10px rgba(30, 27, 24, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 5px rgba(30, 27, 24, 0.08);
+}
+
+.clay-btn-sand:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.clay-card {
+  box-shadow:
+    0 12px 28px -12px rgba(30, 27, 24, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -3px 8px rgba(30, 27, 24, 0.03);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clay-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px -12px rgba(30, 27, 24, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(30, 27, 24, 0.04);
+}
+
+.clay-stage-3d {
+  background: linear-gradient(145deg, #F8F3EC 0%, #EFE6D8 100%);
+  box-shadow:
+    0 28px 56px -18px rgba(30, 27, 24, 0.2),
+    0 10px 22px -10px rgba(232, 93, 63, 0.12),
+    inset 0 3px 6px rgba(255, 255, 255, 0.92),
+    inset 0 -6px 14px rgba(154, 132, 108, 0.22);
+}
+
+.clay-badge {
+  border-radius: 16px;
+  box-shadow:
+    0 8px 18px -8px rgba(30, 27, 24, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.78),
+    inset 0 -2px 4px rgba(30, 27, 24, 0.05);
+}
+
+.clay-pill-idle {
+  background-color: #F4EDE2;
+  color: #1E1B18;
+  border-radius: 9999px;
+  box-shadow:
+    0 6px 14px -8px rgba(30, 27, 24, 0.12),
+    inset 0 2px 3px rgba(255, 255, 255, 0.82),
+    inset 0 -2px 4px rgba(30, 27, 24, 0.05);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.clay-pill-idle:hover {
+  background-color: #EFEAE1;
+  transform: translateY(-1px);
+}
+
+.clay-pill-idle:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.clay-pill-active {
+  background: linear-gradient(180deg, #EE6B4E 0%, #E85D3F 60%, #D1482A 100%);
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow:
+    0 10px 20px -8px rgba(232, 93, 63, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -2px 5px rgba(154, 43, 20, 0.25);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.clay-pill-active:active {
+  transform: translateY(1px) scale(0.98);
+}
