@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import { Opening } from "@/components/Opening";
+import { PageMotionProvider } from "@/components/PageMotionProvider";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -60,7 +61,7 @@ export default function RootLayout({
           Langsung ke konten utama
         </a>
         <Opening />
-        {children}
+        <PageMotionProvider>{children}</PageMotionProvider>
       </body>
     </html>
   );

@@ -1,9 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORY_CASE_STUDIES } from '@/data/siteData';
 import { Navbar } from '@/components/Navbar';
@@ -12,39 +9,7 @@ import { AdvantagesSection } from '@/components/AdvantagesSection';
 import { CategoryCarousel } from '@/components/CategoryCarousel';
 import { Footer } from '@/components/Footer';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function HomePage() {
-  const mainRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.reveal-up').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
-      });
-    }, mainRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-linen text-espresso">
@@ -56,7 +21,7 @@ export default function HomePage() {
 
       <div className="relative z-10">
         <Navbar />
-        <main id="main-content" ref={mainRef} tabIndex={-1}>
+        <main id="main-content" tabIndex={-1}>
           <HeroSection />
 
           {/* Large Category Panels Carousel (Links to /karya/[slug]) */}

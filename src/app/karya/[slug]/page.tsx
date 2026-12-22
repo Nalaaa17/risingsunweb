@@ -53,14 +53,14 @@ export default function KaryaDetailPage() {
   return (
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <Breadcrumbs
-          items={[
-            { label: 'Beranda', href: '/' },
-            { label: 'Karya', href: '/karya' },
-            { label: study.title },
-          ]}
-        />
+      <Breadcrumbs
+        items={[
+          { label: 'Beranda', href: '/' },
+          { label: 'Karya', href: '/karya' },
+          { label: study.title },
+        ]}
+      />
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-6">
 
         {/* Editorial Case-Study Header */}
         <header className="max-w-3xl">

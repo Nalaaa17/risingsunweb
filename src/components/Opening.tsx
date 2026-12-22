@@ -25,6 +25,7 @@ export function Opening() {
 
     const dismiss = () => {
       window.sessionStorage.setItem('rs_opening_seen', '1');
+      window.dispatchEvent(new Event('rs-opening-done'));
       setVisible(false);
     };
 
@@ -84,6 +85,7 @@ export function Opening() {
           type="button"
           onClick={() => {
             window.sessionStorage.setItem('rs_opening_seen', '1');
+            window.dispatchEvent(new Event('rs-opening-done'));
             setVisible(false);
           }}
           className="rounded-full border border-linen/20 px-4 py-1.5 text-[11px] font-bold text-linen transition-colors hover:bg-linen hover:text-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-coral"

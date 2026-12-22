@@ -11,11 +11,11 @@ export default function LayananPage() {
   return (
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
+      <Breadcrumbs
+        items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]}
+      />
       <main id="main-content" tabIndex={-1}>
-        <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 lg:px-8 lg:pt-14">
-          <Breadcrumbs
-            items={[{ label: 'Beranda', href: '/' }, { label: 'Layanan' }]}
-          />
+        <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-6">
 
           <header className="max-w-3xl">
             <h1 className="text-4xl font-extrabold leading-[1.02] tracking-tight text-espresso sm:text-5xl lg:text-6xl">

@@ -38,8 +38,8 @@ export default function KaryaIndexPage() {
   return (
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
-      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12 lg:py-14">
-        <Breadcrumbs items={[{ label: 'Beranda', href: '/' }, { label: 'Karya' }]} />
+      <Breadcrumbs items={[{ label: 'Beranda', href: '/' }, { label: 'Karya' }]} />
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-[1440px] px-4 pb-10 pt-5 sm:px-8 lg:px-12 lg:pb-14 lg:pt-6">
 
         <div className="max-w-2xl">
           <h1 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl">

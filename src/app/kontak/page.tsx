@@ -466,14 +466,14 @@ export default function KontakPage() {
   return (
     <div className="min-h-screen bg-linen text-espresso">
       <Navbar />
+      <Breadcrumbs
+        items={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
+      />
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
+        className="mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-6"
       >
-        <Breadcrumbs
-          items={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
-        />
         <Suspense
           fallback={
             <div className="clay-card mx-auto max-w-3xl rounded-[28px] bg-white p-8 text-sm font-bold text-warmGray">
