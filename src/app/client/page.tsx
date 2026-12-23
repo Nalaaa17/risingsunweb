@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Award, Building2, GraduationCap, Users } from 'lucide-react';
 import { PRODUCTS } from '@/data/siteData';
@@ -5,6 +6,17 @@ import { Navbar } from '@/components/Navbar';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProductPhoto } from '@/components/ProductPhoto';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Klien & Mitra Konveksi Jember | Rising Sun Convect',
+  },
+  description:
+    'Dipercaya himpunan kampus, panitia event, komunitas, dan instansi di Jember serta seluruh Indonesia untuk produksi apparel custom.',
+  alternates: {
+    canonical: '/client',
+  },
+};
 
 const CLIENT_SEGMENTS = [
   {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Clock, MapPin } from 'lucide-react';
 import { BRAND_INFO } from '@/data/siteData';
@@ -6,6 +7,17 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdvantagesSection } from '@/components/AdvantagesSection';
 import { FaqSection } from '@/components/OrderFlowAndFaq';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Tentang Workshop Konveksi Jember | Rising Sun Convect',
+  },
+  description:
+    'Profil workshop Rising Sun Konveksi di Sumbersari, Jember. Melayani pembuatan seragam organisasi, komunitas, dan instansi se-Indonesia.',
+  alternates: {
+    canonical: '/tentang',
+  },
+};
 
 export default function TentangPage() {
   return (

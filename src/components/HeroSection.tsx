@@ -115,7 +115,7 @@ export function HeroSection() {
       <div className="relative z-20 flex w-full flex-col px-6 pt-6 lg:h-full lg:justify-between lg:px-[5vw] lg:pb-[9vh] lg:pt-[15vh]">
         <div className="max-w-full lg:max-w-[46vw]">
           <h1 className="hero-drop font-sans text-[clamp(2.5rem,11.5vw,3.6rem)] font-bold uppercase leading-[0.95] tracking-tight text-[#F5F2EB] sm:text-[clamp(3.2rem,8vw,4.8rem)] lg:text-[clamp(3.6rem,6vw,7rem)]">
-            MADE TO
+            MADE TO{' '}
             <span className="mt-1 block font-serif text-[clamp(2.85rem,13vw,4.1rem)] font-normal italic normal-case leading-[1.0] tracking-normal text-[#F5F2EB] sm:text-[clamp(3.6rem,9vw,5.4rem)] lg:text-[clamp(4rem,6.8vw,7.8rem)]">
               Represent.
             </span>

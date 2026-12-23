@@ -1,0 +1,292 @@
+{
+  "url": "https://konveksirisingsun.my.id",
+  "scores": {
+    "overall": 38,
+    "categories": {
+      "security": 45,
+      "social": 0,
+      "robots": 80,
+      "article": 0,
+      "broken_links": 100,
+      "internal_links": 100,
+      "redirects": 100,
+      "llms_txt": 0,
+      "pagespeed": 0,
+      "onpage": 0,
+      "readability": 0,
+      "entity": 0,
+      "link_profile": 0,
+      "hreflang": 0,
+      "duplicate_content": 0
+    },
+    "weights": {
+      "security": 8,
+      "social": 5,
+      "robots": 8,
+      "broken_links": 10,
+      "internal_links": 8,
+      "redirects": 3,
+      "llms_txt": 5,
+      "pagespeed": 13,
+      "onpage": 10,
+      "readability": 8,
+      "entity": 5,
+      "link_profile": 7,
+      "hreflang": 5,
+      "duplicate_content": 5
+    },
+    "scoring_version": 1
+  },
+  "data": {
+    "url": "https://konveksirisingsun.my.id",
+    "domain": "konveksirisingsun.my.id",
+    "timestamp": "2026-12-23T10:25:08.602370",
+    "sections": {
+      "robots": {
+        "url": "https://konveksirisingsun.my.id/robots.txt",
+        "status": 200,
+        "user_agents": {
+          "*": {
+            "allow": [
+              "/"
+            ],
+            "disallow": []
+          }
+        },
+        "sitemaps": [
+          "https://konveksirisingsun.my.id/sitemap.xml"
+        ],
+        "crawl_delays": {},
+        "ai_crawler_status": {
+          "GPTBot": "not managed (inherits * rules)",
+          "ChatGPT-User": "not managed (inherits * rules)",
+          "ClaudeBot": "not managed (inherits * rules)",
+          "PerplexityBot": "not managed (inherits * rules)",
+          "Google-Extended": "not managed (inherits * rules)",
+          "Applebot-Extended": "not managed (inherits * rules)",
+          "Bytespider": "not managed (inherits * rules)",
+          "CCBot": "not managed (inherits * rules)",
+          "anthropic-ai": "not managed (inherits * rules)",
+          "FacebookBot": "not managed (inherits * rules)",
+          "Amazonbot": "not managed (inherits * rules)"
+        },
+        "issues": [
+          "\u26a0\ufe0f 11 AI crawlers not explicitly managed: GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended"
+        ],
+        "error": null
+      },
+      "security": {
+        "url": "https://konveksirisingsun.my.id",
+        "score": 45,
+        "https": true,
+        "headers_present": {
+          "HSTS (Strict-Transport-Security)": "max-age=63072000"
+        },
+        "headers_missing": {
+          "Content-Security-Policy (CSP)": "Prevents XSS, clickjacking, and code injection.",
+          "X-Frame-Options": "Prevents clickjacking by controlling iframe embedding.",
+          "X-Content-Type-Options": "Prevents MIME-type sniffing.",
+          "Referrer-Policy": "Controls how much referrer info is shared.",
+          "Permissions-Policy": "Controls browser feature access (camera, microphone, geolocation)."
+        },
+        "header_values": {
+          "strict-transport-security": "max-age=63072000"
+        },
+        "issues": [
+          "\u26a0\ufe0f HSTS missing includeSubDomains directive",
+          "\ud83d\udd34 5 security headers missing \u2014 poor security posture"
+        ],
+        "recommendations": [
+          "Content-Security-Policy (CSP): Add a Content-Security-Policy header restricting script/style sources.",
+          "X-Frame-Options: Add header: X-Frame-Options: SAMEORIGIN",
+          "X-Content-Type-Options: Add header: X-Content-Type-Options: nosniff",
+          "Referrer-Policy: Add header: Referrer-Policy: strict-origin-when-cross-origin",
+          "Permissions-Policy: Add header: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+        ],
+        "error": null
+      },
+      "social": {
+        "error": "[social_meta.py] Exit code 1"
+      },
+      "redirects": {
+        "url": "https://konveksirisingsun.my.id",
+        "final_url": "https://www.konveksirisingsun.my.id/",
+        "chain": [
+          {
+            "step": 1,
+            "url": "https://konveksirisingsun.my.id",
+            "status": 308,
+            "time_ms": 305,
+            "redirect_to": "https://www.konveksirisingsun.my.id/",
+            "redirect_type": "permanent (308)"
+          },
+          {
+            "step": 2,
+            "url": "https://www.konveksirisingsun.my.id/",
+            "status": 200,
+            "time_ms": 321,
+            "final": true
+          }
+        ],
+        "total_hops": 1,
+        "total_time_ms": 626,
+        "has_loop": false,
+        "has_mixed_protocol": false,
+        "issues": [],
+        "error": null
+      },
+      "llms_txt": {
+        "url": "https://konveksirisingsun.my.id/llms.txt",
+        "full_url": "https://konveksirisingsun.my.id/llms-full.txt",
+        "exists": false,
+        "full_exists": false,
+        "status": 404,
+        "full_status": 404,
+        "parsed": {
+          "title": null,
+          "description": null,
+          "sections": [],
+          "links": []
+        },
+        "quality": {
+          "score": 0,
+          "issues": [
+            "\ud83d\udd34 No llms.txt found"
+          ],
+          "suggestions": [
+            "Create /llms.txt with site name, description, and key page links"
+          ]
+        },
+        "error": null
+      },
+      "broken_links": {
+        "error": "[broken_links.py] Exit code 1"
+      },
+      "internal_links": {
+        "error": "[internal_links.py] Exit code 1"
+      },
+      "pagespeed": {
+        "url": "https://konveksirisingsun.my.id",
+        "strategy": "mobile",
+        "performance_score": null,
+        "metrics": {},
+        "opportunities": [],
+        "diagnostics": [],
+        "field_data_available": false,
+        "error": "Rate limited by Google API. Wait a few minutes or add an API key."
+      },
+      "entity": {
+        "error": "[entity_checker.py] Exit code 1"
+      },
+      "link_profile": {
+        "error": "[link_profile.py] Error: beautifulsoup4 required. Install with: pip install beautifulsoup4"
+      },
+      "hreflang": {
+        "error": "[hreflang_checker.py] Exit code 1"
+      },
+      "duplicate_content": {
+        "error": "[duplicate_content.py] Exit code 1"
+      },
+      "onpage": {
+        "error": "[parse_html.py] Exit code 1"
+      },
+      "readability": {
+        "word_count": 408,
+        "sentence_count": 6,
+        "paragraph_count": 1,
+        "syllable_count": 1065,
+        "avg_sentence_length": 68.0,
+        "avg_paragraph_length": 6.0,
+        "avg_syllables_per_word": 2.61,
+        "flesch_reading_ease": 0,
+        "flesch_kincaid_grade": 41.7,
+        "reading_level": "Extremely Difficult (post-graduate)",
+        "estimated_reading_time_min": 2.0,
+        "complex_words": 162,
+        "complex_word_pct": 39.7,
+        "issues": [
+          "\u26a0\ufe0f Average sentence length (68.0 words) is too long \u2014 target 15-20",
+          "\u26a0\ufe0f Content is difficult to read (Flesch: 0) \u2014 may reduce engagement",
+          "\u26a0\ufe0f 39.7% complex words (3+ syllables) \u2014 consider simplifying",
+          "\u26a0\ufe0f Average paragraph length (6.0 sentences) \u2014 aim for 2-4"
+        ],
+        "recommendations": [
+          "Break long sentences into shorter ones for better readability",
+          "Simplify vocabulary and shorten sentences",
+          "Break long paragraphs into smaller ones",
+          "Rewrite the flagged long sentences below using the suggested replacements."
+        ],
+        "sentence_rewrites": [
+          {
+            "current": "Rising Sun Konveksi Jember \u2014 Buat PDH, PDL, Kaos Custom, Vest &amp; LanyardLangsung ke konten utamaJember, Jawa TimurLewatiCustom Apparel &amp; MerchandiseRISING SUN Convect.Made to RepresentHomeProduk &amp; BahanLayananClientArticleTentang KamiKonsultasi WAMADE TORepresent.Lebih dari sekadar konveksi, Rising Sun Konveksi menghadirkan seragam organisasi, kaos event, dan apparel custom berkarakter yang layak dibanggakan.\u201cSetiap seragam organisasi, kaos panitia, dan vest lapangan membawa identitas timnya, kami pastikan jahitan, bahan, dan detailnya layak untuk diingat.\u201d\u201cSetiap seragam organisasi",
+            "suggested": "Rising Sun Konveksi Jember \u2014 Buat PDH, PDL, Kaos Custom, Vest &amp; LanyardLangsung ke konten utamaJember, Jawa TimurLewatiCustom Apparel &amp; MerchandiseRISING SUN Convect.Made to RepresentHomeProduk &amp; BahanLayananClientArticleTentang KamiKonsultasi WAMADE TORepresent.Lebih dari sekadar konveksi, Rising Sun Konveksi menghadirkan seragam organisasi, kaos event, dan apparel custom berkarakter yang layak dibanggakan.\u201cSetiap seragam organisasi, kaos panitia, dan vest lapangan membawa identitas timnya, kami pastikan jahitan, bahan, dan detailnya layak untuk diingat.\u201d\u201cSetiap seragam organisasi",
+            "current_word_count": 246,
+            "target_word_count": "15-20"
+          },
+          {
+            "current": "Siap diambil langsung di tempat atau dikirim aman ke seluruh Indonesia.Siap Produksi untuk Tim Kamu?Susun brief pesanan atau pengajuan sponsorship dalam 1 menit, lalu kirim langsung ke admin WhatsApp kami di Jember.Buat Brief PesananPartner produksi PDH, PDL, kaos panitia, vest lapangan, jersey, dan lanyard untuk kampus, komunitas, serta instansi di Jember dan seluruh Indonesia.Chat WhatsApp@risingsun.convect@risingsun_jemberHalamanHomeProduk &amp; BahanLayanan &amp; Alur OrderCustomerPartnershipArticleCompany ProfileHasil KamiWorkshop &amp; LayananJl.",
+            "suggested": "Siap diambil langsung di tempat atau dikirim aman ke seluruh Indonesia.Siap Produksi untuk Tim Kamu?Susun brief pesanan atau pengajuan sponsorship dalam 1 menit, lalu kirim langsung ke admin WhatsApp kami di Jember.Buat Brief PesananPartner produksi. PDH, PDL, kaos panitia, vest lapangan, jersey, dan lanyard untuk kampus, komunitas, serta instansi di Jember dan seluruh Indonesia.Chat WhatsApp@risingsun.convect@risingsun_jemberHalamanHomeProduk &amp; BahanLayanan &amp; Alur OrderCustomerPartnershipArticleCompany ProfileHasil KamiWorkshop &amp; LayananJl..",
+            "current_word_count": 69,
+            "target_word_count": "15-20"
+          }
+        ]
+      },
+      "article": {
+        "error": "[article_seo.py] Exit code 1"
+      }
+    },
+    "environment": {
+      "primary": "Next.js",
+      "runtime": "JavaScript Framework",
+      "confidence": "medium",
+      "signals": [
+        "Next.js runtime/build markers detected"
+      ],
+      "alternatives": []
+    },
+    "environment_fixes": [
+      {
+        "severity": "critical",
+        "title": "Missing H1 on page",
+        "reason": "No primary content heading was detected, which weakens topical clarity.",
+        "fix": "Set a single semantic H1 in each route component."
+      },
+      {
+        "severity": "warning",
+        "title": "Meta description is missing or out of range",
+        "reason": "This can reduce SERP CTR and snippet quality.",
+        "fix": "Use the Next.js Metadata API (`app/`) or `next/head` (`pages/`) for title/meta/OG/Twitter tags."
+      },
+      {
+        "severity": "warning",
+        "title": "Title tag needs optimization",
+        "reason": "Title length/content is likely suboptimal for rankings and click-through.",
+        "fix": "Use the Next.js Metadata API (`app/`) or `next/head` (`pages/`) for title/meta/OG/Twitter tags."
+      },
+      {
+        "severity": "critical",
+        "title": "5 security headers missing",
+        "reason": "Missing headers reduce trust and can expose the site to browser/security risks.",
+        "fix": "Set security headers in `next.config.js` `headers()` or at your edge/CDN."
+      },
+      {
+        "severity": "warning",
+        "title": "No llms.txt found",
+        "reason": "AI crawlers and assistants have no curated machine-readable guidance for key pages.",
+        "fix": "Serve `/llms.txt` from `/public/llms.txt`."
+      },
+      {
+        "severity": "info",
+        "title": "Performance measurement incomplete",
+        "reason": "PageSpeed API returned an error, so CWV recommendations are less reliable.",
+        "fix": "Set `PAGESPEED_API_KEY` in your environment or `.env` file (see `.env.example`), then rerun. The CLI also accepts `--api-key`. Prioritize LCP/INP/CLS fixes from that output."
+      },
+      {
+        "severity": "warning",
+        "title": "Content readability is difficult",
+        "reason": "Long, complex text can reduce engagement and comprehension.",
+        "fix": "Rewrite key sections with shorter sentences (15-20 words), shorter paragraphs (2-4 sentences), and clearer subheadings."
+      }
+    ]
+  }
+}

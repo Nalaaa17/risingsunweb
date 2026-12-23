@@ -75,6 +75,9 @@ export default function HasilKamiPage() {
                 Kami.
               </span>
             </h1>
+            <h2 className="mt-2 text-sm font-semibold text-warmGray sm:text-base">
+              Portofolio Produksi Konveksi Jember — PDH, WorkShirt, Kaos &amp; Lanyard
+            </h2>
           </header>
 
           {/* Filter Berdasarkan Produk */}

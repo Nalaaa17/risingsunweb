@@ -1,9 +1,21 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Handshake, Megaphone, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SponsorshipSection } from '@/components/SponsorshipSection';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Sponsorship & Partnership Event Jember | Rising Sun',
+  },
+  description:
+    'Ajukan kolaborasi sponsorship apparel panitia, lanyard event, atau media partner untuk acara kampus dan komunitas di Jember.',
+  alternates: {
+    canonical: '/client/partnership',
+  },
+};
 
 const PARTNERSHIP_BENEFITS = [
   {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { CATEGORY_CASE_STUDIES } from '@/data/siteData';
@@ -6,6 +7,17 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { OrderFlowSection } from '@/components/OrderFlowAndFaq';
 import { SponsorshipSection } from '@/components/SponsorshipSection';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Layanan Konveksi Jember & Alur Order | Rising Sun',
+  },
+  description:
+    'Layanan produksi PDH, workshirt, kaos event, polo, jaket, jersey, jas lab, totebag, dan lanyard di Jember dengan alur order transparan.',
+  alternates: {
+    canonical: '/layanan',
+  },
+};
 
 export default function LayananPage() {
   return (

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { CATEGORY_CASE_STUDIES } from '@/data/siteData';
 import { ARTICLES } from '@/data/articles';
 
-const BASE_URL = 'https://konveksirisingsun.my.id';
+const BASE_URL = 'https://www.konveksirisingsun.my.id';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

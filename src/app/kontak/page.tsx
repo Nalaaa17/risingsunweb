@@ -206,20 +206,6 @@ function KontakBriefForm() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      {/* Header Stacked Top */}
-      <div>
-        <h1 className="text-4xl font-extrabold leading-[1.02] tracking-tight text-espresso sm:text-5xl">
-          Susun Brief{' '}
-          <span className="font-serif font-normal italic text-coral">
-            Pesanan.
-          </span>
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-warmGray">
-          Pilih produk dan bahannya di bawah ini, lalu klik kirim untuk
-          langsung terhubung ke WhatsApp Admin kami.
-        </p>
-      </div>
-
       {/* Vertical Form */}
       {preparedBrief ? (
         <div
@@ -474,6 +460,18 @@ export default function KontakPage() {
         tabIndex={-1}
         className="mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 lg:px-8 lg:pb-14 lg:pt-6"
       >
+        <div className="mx-auto mb-8 max-w-3xl">
+          <h1 className="text-4xl font-extrabold leading-[1.02] tracking-tight text-espresso sm:text-5xl">
+            Susun Brief{' '}
+            <span className="font-serif font-normal italic text-coral">
+              Pesanan.
+            </span>
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-warmGray">
+            Pilih produk dan bahannya di bawah ini, lalu klik kirim untuk
+            langsung terhubung ke WhatsApp Admin kami.
+          </p>
+        </div>
         <Suspense
           fallback={
             <div className="clay-card mx-auto max-w-3xl rounded-[28px] bg-white p-8 text-sm font-bold text-warmGray">

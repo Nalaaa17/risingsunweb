@@ -20,10 +20,16 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Rising Sun Konveksi Jember — Buat PDH, PDL, Kaos Custom, Vest & Lanyard",
+  metadataBase: new URL("https://www.konveksirisingsun.my.id"),
+  alternates: {
+    canonical: "./",
+  },
+  title: {
+    default: "Konveksi Jember Custom PDH, Kaos & Lanyard | Rising Sun",
+    template: "%s | Rising Sun Konveksi Jember",
+  },
   description:
-    "Konveksi apparel custom modern di Jember. Melayani pembuatan PDH/PDL organisasi, kaos event mulai 60K, vest KKN, jersey full print, dan lanyard mulai 5K. Pengiriman se-Indonesia.",
+    "Konveksi Jember modern untuk PDH/PDL organisasi, kaos event mulai 60K, vest KKN, jersey full print, dan lanyard mulai 5K. Kirim ke seluruh Indonesia.",
   keywords: [
     "Konveksi Jember",
     "Konveksi PDH Jember",
@@ -33,13 +39,28 @@ export const metadata: Metadata = {
     "Rising Sun Konveksi",
   ],
   openGraph: {
-    title:
-      "Rising Sun Konveksi Jember — Buat PDH, PDL, Kaos Custom, Vest & Lanyard",
+    title: "Konveksi Jember Custom PDH, Kaos & Lanyard | Rising Sun",
     description:
-      "Konveksi apparel custom modern di Jember. Min. order santai 12 pcs, bahan nggak asal, detail presisi, kirim se-Indonesia.",
+      "Konveksi Jember modern dengan min. order 12 pcs, bahan berkualitas (Nagata Drill, Combed 24s/30s), bordir presisi, dan pengiriman se-Indonesia.",
+    url: "https://www.konveksirisingsun.my.id",
     type: "website",
     locale: "id_ID",
     siteName: "Rising Sun Konveksi Jember",
+    images: [
+      {
+        url: "/images/logo-risingsun.png",
+        width: 1200,
+        height: 630,
+        alt: "Rising Sun Konveksi Jember — Custom Apparel & Merchandise",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Konveksi Jember Custom PDH, Kaos & Lanyard | Rising Sun",
+    description:
+      "Konveksi Jember modern untuk PDH/PDL, kaos event, vest KKN, jersey, dan lanyard. Min. order 12 pcs, kirim se-Indonesia.",
+    images: ["/images/logo-risingsun.png"],
   },
 };
 

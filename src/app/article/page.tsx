@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Clock } from 'lucide-react';
 import { ARTICLES } from '@/data/articles';
@@ -5,6 +6,17 @@ import { Navbar } from '@/components/Navbar';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProductPhoto } from '@/components/ProductPhoto';
 import { Footer } from '@/components/Footer';
+
+export const metadata: Metadata = {
+  title: {
+    absolute: 'Panduan Bahan & Tips Order Konveksi | Rising Sun Jember',
+  },
+  description:
+    'Artikel panduan memilih bahan Nagata Drill, Combed 24s/30s, persiapan file desain, dan tips produksi seragam tepat waktu.',
+  alternates: {
+    canonical: '/article',
+  },
+};
 
 export default function ArticleListPage() {
   return (

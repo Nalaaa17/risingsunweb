@@ -22,6 +22,9 @@ export function Footer() {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: BRAND_INFO.name,
+    url: 'https://www.konveksirisingsun.my.id',
+    image: 'https://www.konveksirisingsun.my.id/images/logo-risingsun.png',
+    priceRange: 'Rp 5.000 - Rp 200.000',
     description:
       'Konveksi apparel custom modern di Jember. Melayani PDH, PDL, kaos event, vest KKN, jersey full print, dan lanyard dengan pengiriman se-Indonesia.',
     address: {
@@ -31,6 +34,12 @@ export function Footer() {
       addressRegion: 'Jawa Timur',
       addressCountry: 'ID',
     },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: -8.1659,
+      longitude: 113.7169,
+    },
+    areaServed: ['Jember', 'Jawa Timur', 'Indonesia'],
     openingHours: 'Mo-Sa 09:00-17:00',
     telephone: `+${waNumber}`,
     sameAs: [BRAND_INFO.instagramUrl, BRAND_INFO.tiktokUrl],

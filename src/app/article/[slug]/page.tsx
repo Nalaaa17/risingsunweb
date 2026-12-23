@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Clock } from 'lucide-react';
@@ -9,6 +10,38 @@ import { Footer } from '@/components/Footer';
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = ARTICLES.find((item) => item.slug === slug);
+
+  if (!article) {
+    return {
+      title: { absolute: 'Artikel | Rising Sun Konveksi Jember' },
+      alternates: { canonical: `/article/${slug}` },
+    };
+  }
+
+  return {
+    title: {
+      absolute: `${article.title} | Rising Sun Jember`,
+    },
+    description: article.excerpt,
+    alternates: {
+      canonical: `/article/${article.slug}`,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      type: 'article',
+      images: [article.coverImg],
+    },
+  };
 }
 
 export default async function ArticleDetailPage({
@@ -23,8 +56,34 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.excerpt,
+    image: `https://www.konveksirisingsun.my.id${article.coverImg}`,
+    author: {
+      '@type': 'Organization',
+      name: 'Rising Sun Konveksi Jember',
+      url: 'https://www.konveksirisingsun.my.id',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Rising Sun Konveksi Jember',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://www.konveksirisingsun.my.id/images/logo-risingsun.png',
+      },
+    },
+    mainEntityOfPage: `https://www.konveksirisingsun.my.id/article/${article.slug}`,
+  };
+
   return (
     <div className="min-h-screen bg-linen text-espresso">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Navbar />
       <Breadcrumbs
         items={[

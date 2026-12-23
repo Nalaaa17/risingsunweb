@@ -40,8 +40,8 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-warmGray sm:text-base">
-                Pilih kategori untuk melihat galeri produksi lengkap, pilihan
-                bahan, dan size chart.
+                Pilih kategori untuk melihat galeri produksi konveksi Jember,
+                pilihan bahan, dan size chart.
               </p>
             </div>
 
