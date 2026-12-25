@@ -11,6 +11,7 @@ interface ProductPhotoProps {
   className?: string;
   priority?: boolean;
   isPortrait?: boolean;
+  objectPos?: string;
 }
 
 /**
@@ -25,9 +26,10 @@ export function ProductPhoto({
   className = '',
   priority = false,
   isPortrait = false,
+  objectPos,
 }: ProductPhotoProps) {
   const [hasError, setHasError] = useState(false);
-  const focalClass = isPortrait ? 'object-[center_20%]' : 'object-center';
+  const focalClass = objectPos ?? (isPortrait ? 'object-[center_20%]' : 'object-center');
 
   return (
     <div

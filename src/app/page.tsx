@@ -1,15 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { CATEGORY_CASE_STUDIES } from '@/data/siteData';
+import { getGeneralConsultWaUrl } from '@/lib/whatsapp';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
-import { AdvantagesSection } from '@/components/AdvantagesSection';
 import { CategoryCarousel } from '@/components/CategoryCarousel';
 import { Footer } from '@/components/Footer';
 
 export default function HomePage() {
+  const featuredStudies = CATEGORY_CASE_STUDIES.filter((s) => Boolean(s.coverImg));
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-linen text-espresso">
@@ -29,26 +30,33 @@ export default function HomePage() {
             aria-labelledby="selected-work-heading"
             className="pb-8 pt-14 lg:pb-12 lg:pt-16"
           >
-            <div className="reveal-up mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <h2
-                id="selected-work-heading"
-                className="text-[30px] font-extrabold tracking-tight text-espresso sm:text-[38px]"
+            <div className="reveal-up mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
+              <div>
+                <h2
+                  id="selected-work-heading"
+                  className="text-[30px] font-extrabold tracking-tight text-espresso sm:text-[38px]"
+                >
+                  Hasil{' '}
+                  <span className="font-serif font-normal italic text-coral">
+                    Kami
+                  </span>
+                </h2>
+                <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-warmGray sm:text-base">
+                  Pilih kategori untuk melihat galeri produksi konveksi Jember,
+                  pilihan bahan, dan size chart.
+                </p>
+              </div>
+              <Link
+                href="/karya"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-coral hover:underline sm:text-sm"
               >
-                Hasil{' '}
-                <span className="font-serif font-normal italic text-coral">
-                  Kami
-                </span>
-              </h2>
-              <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-warmGray sm:text-base">
-                Pilih kategori untuk melihat galeri produksi konveksi Jember,
-                pilihan bahan, dan size chart.
-              </p>
+                <span>Lihat semua hasil kami</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+              </Link>
             </div>
 
-            <CategoryCarousel studies={CATEGORY_CASE_STUDIES} />
+            <CategoryCarousel studies={featuredStudies} />
           </section>
-
-          <AdvantagesSection />
 
           {/* Contained Contact / Order Brief Callout */}
           <section className="reveal-up mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -65,13 +73,24 @@ export default function HomePage() {
                   lalu kirim langsung ke admin WhatsApp kami di Jember.
                 </p>
               </div>
-              <Link
-                href="/kontak"
-                className="clay-btn-coral inline-flex shrink-0 items-center gap-2 px-6 py-4 text-sm font-bold"
-              >
-                <span>Buat Brief Pesanan</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={getGeneralConsultWaUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="clay-btn-coral inline-flex shrink-0 items-center gap-2 px-6 py-4 text-sm font-bold"
+                >
+                  <MessageCircle className="h-4 w-4" strokeWidth={2.2} />
+                  <span>Konsultasi WhatsApp</span>
+                </a>
+                <Link
+                  href="/produk-dan-bahan"
+                  className="clay-btn-sand inline-flex shrink-0 items-center gap-2 px-6 py-4 text-sm font-bold"
+                >
+                  <span>Cek Produk &amp; Bahan</span>
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                </Link>
+              </div>
             </div>
           </section>
         </main>

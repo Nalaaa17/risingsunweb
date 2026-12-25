@@ -141,6 +141,7 @@ export function HeroSection() {
           src="/images/hero/hero-kaos-event-cutout.png"
           alt="Panitia mengenakan kaos event produksi Rising Sun Konveksi Jember"
           loading="eager"
+          fetchPriority="high"
           decoding="async"
           className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)] lg:max-w-none"
         />

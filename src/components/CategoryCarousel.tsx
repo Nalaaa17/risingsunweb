@@ -250,6 +250,8 @@ export function CategoryCarousel({ studies }: CategoryCarouselProps) {
                   alt={study.title}
                   categoryLabel={study.editorialTag}
                   aspectClass="aspect-[4/3]"
+                  isPortrait={study.coverPortrait}
+                  objectPos={study.coverPos}
                 />
               ) : (
                 <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-warmSand via-linen to-softOat p-6 text-center">
