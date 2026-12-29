@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Rising Sun Konveksi Jember",
     images: [
       {
-        url: "/images/logo-risingsun.png",
+        url: "/images/og-risingsun.jpg",
         width: 1200,
         height: 630,
         alt: "Rising Sun Konveksi Jember — Custom Apparel & Merchandise",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: "Konveksi Jember Custom PDH, Kaos & Lanyard | Rising Sun",
     description:
       "Konveksi Jember modern untuk PDH/PDL, kaos event, vest KKN, jersey, dan lanyard. Min. order 12 pcs, kirim se-Indonesia.",
-    images: ["/images/logo-risingsun.png"],
+    images: ["/images/og-risingsun.jpg"],
   },
 };
 

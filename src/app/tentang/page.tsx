@@ -51,23 +51,23 @@ const PRODUCTION_VIDEOS: ProductionVideo[] = [
 
 const PRODUCTION_PHOTOS: ProductionPhoto[] = [
   {
-    src: '/images/produksi/produksi-01.jpg',
+    src: '/images/produksi/produksi-01.webp',
     alt: 'Meja sablon panjang di workshop Rising Sun Konveksi Jember',
   },
   {
-    src: '/images/produksi/produksi-02.jpg',
+    src: '/images/produksi/produksi-02.webp',
     alt: 'Pengerjaan sablon kaos secara massal dan presisi',
   },
   {
-    src: '/images/produksi/produksi-03.jpg',
+    src: '/images/produksi/produksi-03.webp',
     alt: 'Detail hasil sablon raster tajam pada kaos hitam',
   },
   {
-    src: '/images/produksi/produksi-04.jpg',
+    src: '/images/produksi/produksi-04.webp',
     alt: 'Tumpukan kaos maroon siap tahap Quality Control',
   },
   {
-    src: '/images/produksi/produksi-05.jpg',
+    src: '/images/produksi/produksi-05.webp',
     alt: 'Hasil cetak sablon warna solid di papan produksi',
   },
 ];

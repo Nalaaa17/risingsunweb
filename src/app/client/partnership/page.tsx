@@ -34,25 +34,34 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'PDH Organisasi & Lanyard Full Print',
     photos: [
       {
-        src: '/images/partnership/arkesma-01.jpg',
-        alt: 'Tim ARKESMA bertugas mengenakan PDH abu-abu dan lanyard',
-      },
-      {
-        src: '/images/partnership/arkesma-02.jpg',
-        alt: 'Anggota ARKESMA mengenakan seragam PDH abu-abu',
-      },
-      {
-        src: '/images/partnership/arkesma-03.jpg',
-        alt: 'Panitia ARKESMA bersama di lokasi acara',
-      },
-      {
-        src: '/images/partnership/arkesma-04.jpg',
-        alt: 'Dokumentasi tim media ARKESMA dengan seragam kerja dan lanyard',
+        src: '/images/partnership/arkesma-01.webp',
+        alt: 'Tim ARKESMA berfoto bersama mengenakan seragam PDH abu-abu',
         isPortrait: true,
+        objectPos: 'object-[center_68%]',
       },
       {
-        src: '/images/partnership/arkesma-05.jpg',
-        alt: 'Anggota ARKESMA di area booth kegiatan Jember',
+        src: '/images/partnership/arkesma-02.webp',
+        alt: 'Anggota ARKESMA berpose di tangga mengenakan seragam PDH abu-abu',
+        isPortrait: true,
+        objectPos: 'object-[center_45%]',
+      },
+      {
+        src: '/images/partnership/arkesma-03.webp',
+        alt: 'Tim olahraga ARKESMA mengenakan seragam PDH abu-abu',
+        isPortrait: true,
+        objectPos: 'object-[center_68%]',
+      },
+      {
+        src: '/images/partnership/arkesma-04.webp',
+        alt: 'Tim basket ARKESMA mengenakan seragam PDH abu-abu di taman kampus',
+        isPortrait: true,
+        objectPos: 'object-[center_42%]',
+      },
+      {
+        src: '/images/partnership/arkesma-05.webp',
+        alt: 'Tim badminton ARKESMA mengenakan seragam PDH abu-abu',
+        isPortrait: true,
+        objectPos: 'object-[center_48%]',
       },
     ],
   },
@@ -65,23 +74,23 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'Kaos Panitia Custom & Lanyard Event',
     photos: [
       {
-        src: '/images/partnership/basket-unej-01.jpg',
+        src: '/images/partnership/basket-unej-01.webp',
         alt: 'Barisan panitia UKM Basket UNEJ mengenakan kaos maroon dan lanyard UNEJ CUP',
       },
       {
-        src: '/images/partnership/basket-unej-02.jpg',
+        src: '/images/partnership/basket-unej-02.webp',
         alt: 'Panitia UKM Basket UNEJ di area lapangan turnamen',
       },
       {
-        src: '/images/partnership/basket-unej-03.jpg',
+        src: '/images/partnership/basket-unej-03.webp',
         alt: 'Tim panitia malam UKM Basket UNEJ mengenakan kaos UNEJ CUP',
       },
       {
-        src: '/images/partnership/basket-unej-04.jpg',
+        src: '/images/partnership/basket-unej-04.webp',
         alt: 'Panitia meja pertandingan UKM Basket UNEJ saat bertugas',
       },
       {
-        src: '/images/partnership/basket-unej-05.jpg',
+        src: '/images/partnership/basket-unej-05.webp',
         alt: 'Anggota panitia UKM Basket UNEJ mengenakan kaos dan lanyard event',
       },
     ],
@@ -95,24 +104,24 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'PDH Pengurus & Lanyard Full Print',
     photos: [
       {
-        src: '/images/partnership/bem-feb-unej-01.jpg',
+        src: '/images/partnership/bem-feb-unej-01.webp',
         alt: 'Foto bersama pengurus BEM FEB UNEJ mengenakan PDH hijau tua dan lanyard',
       },
       {
-        src: '/images/partnership/bem-feb-unej-02.jpg',
+        src: '/images/partnership/bem-feb-unej-02.webp',
         alt: 'Pengurus BEM FEB UNEJ berpose dengan seragam PDH hijau tua',
       },
       {
-        src: '/images/partnership/bem-feb-unej-03.jpg',
+        src: '/images/partnership/bem-feb-unej-03.webp',
         alt: 'Kolaborasi pengurus BEM FEB UNEJ dalam balutan PDH hijau tua dan cream',
       },
       {
-        src: '/images/partnership/bem-feb-unej-04.jpg',
+        src: '/images/partnership/bem-feb-unej-04.webp',
         alt: 'Potret kompak tim BEM FEB UNEJ dengan seragam PDH',
         isPortrait: true,
       },
       {
-        src: '/images/partnership/bem-feb-unej-05.jpg',
+        src: '/images/partnership/bem-feb-unej-05.webp',
         alt: 'Seluruh tim pengurus BEM FEB UNEJ mengenakan PDH dan lanyard',
       },
     ],
@@ -126,24 +135,24 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'WorkShirt Corduroy & Lanyard Event',
     photos: [
       {
-        src: '/images/partnership/himakes-unej-01.jpg',
+        src: '/images/partnership/himakes-unej-01.webp',
         alt: 'Foto bersama pengurus HIMAKES UNEJ di gerbang Universitas Jember mengenakan workshirt hijau tua',
       },
       {
-        src: '/images/partnership/himakes-unej-02.jpg',
+        src: '/images/partnership/himakes-unej-02.webp',
         alt: 'Anggota HIMAKES UNEJ mengenakan workshirt hijau tua',
       },
       {
-        src: '/images/partnership/himakes-unej-03.jpg',
+        src: '/images/partnership/himakes-unej-03.webp',
         alt: 'Panitia Navantera Talk HIMAKES UNEJ mengenakan lanyard event',
       },
       {
-        src: '/images/partnership/himakes-unej-04.jpg',
+        src: '/images/partnership/himakes-unej-04.webp',
         alt: 'Panitia HIMAKES UNEJ dengan lanyard dan ID card Navantera Talk',
         isPortrait: true,
       },
       {
-        src: '/images/partnership/himakes-unej-05.jpg',
+        src: '/images/partnership/himakes-unej-05.webp',
         alt: 'Anggota HIMAKES UNEJ mengenakan workshirt corduroy berdetail ritsleting putih',
         isPortrait: true,
       },
@@ -158,19 +167,19 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'Jaket Organisasi & Lanyard Full Print',
     photos: [
       {
-        src: '/images/partnership/himasos-unej-01.jpg',
+        src: '/images/partnership/himasos-unej-01.webp',
         alt: 'Anggota HIMASOS UNEJ berfoto di lapangan mengenakan jaket kombinasi maroon putih',
         isPortrait: true,
         objectPos: 'object-[center_88%]',
       },
       {
-        src: '/images/partnership/himasos-unej-02.jpg',
+        src: '/images/partnership/himasos-unej-02.webp',
         alt: 'Tim HIMASOS UNEJ menunjukkan detail punggung jaket bertuliskan HIMASOS',
         isPortrait: true,
         objectPos: 'object-[center_88%]',
       },
       {
-        src: '/images/partnership/himasos-unej-03.jpg',
+        src: '/images/partnership/himasos-unej-03.webp',
         alt: 'Dokumentasi kebersamaan anggota HIMASOS UNEJ mengenakan jaket dan lanyard',
         isPortrait: true,
         objectPos: 'object-[center_88%]',
@@ -186,24 +195,24 @@ const PARTNERS: PartnerEntry[] = [
     deliverables: 'PDH Kombinasi Batik & Lanyard + ID Card',
     photos: [
       {
-        src: '/images/partnership/hmjie-unej-01.jpg',
+        src: '/images/partnership/hmjie-unej-01.webp',
         alt: 'Foto bersama pengurus HMJIE UNEJ di gerbang Universitas Jember mengenakan PDH maroon batik',
         objectPos: 'object-center',
       },
       {
-        src: '/images/partnership/hmjie-unej-02.jpg',
+        src: '/images/partnership/hmjie-unej-02.webp',
         alt: 'Pengurus HMJIE UNEJ menunjukkan detail PDH batik, lanyard, dan ID card',
         isPortrait: true,
         objectPos: 'object-[center_45%]',
       },
       {
-        src: '/images/partnership/hmjie-unej-03.jpg',
+        src: '/images/partnership/hmjie-unej-03.webp',
         alt: 'Tim HMJIE UNEJ berfoto di tangga taman mengenakan PDH maroon',
         isPortrait: true,
         objectPos: 'object-[center_72%]',
       },
       {
-        src: '/images/partnership/hmjie-unej-04.jpg',
+        src: '/images/partnership/hmjie-unej-04.webp',
         alt: 'Anggota HMJIE UNEJ mengenakan seragam PDH maroon batik dan lanyard',
         isPortrait: true,
         objectPos: 'object-[center_65%]',
